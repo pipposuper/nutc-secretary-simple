@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>國立臺中科技大學 秘書室（精簡文字版）</title>
+  <meta name="description" content="國立臺中科技大學秘書室精簡純文字導覽頁：最新公告、會議紀錄、業務職掌與聯絡資訊、常用服務與專區、校務資訊公開。">
+  <style>
+    :root {
+      --bg: #fdfdfc;
+      --text: #1a1d20;
+      --muted: #525a62;
+      --line: #dfe3e8;
+      --line-strong: #c5ccd4;
+      --link: #164677;
+      --link-hover: #0c2c4d;
+      --surface: #f5f7f9;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      word-break: break-word;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 0;
+      top: -100px;
+      background: var(--link);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    header.site-header {
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--text);
+    }
+
+    .site-en {
+      margin: 0 0 0.35rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    .site-intro {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+    }
+
+    .official-links {
+      margin: 0 0 1.25rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    .sep {
+      margin: 0 0.45rem;
+      color: var(--line-strong);
+      user-select: none;
+    }
+
+    nav.toc {
+      padding: 0.75rem 1rem;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    nav.toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.2rem;
+      align-items: center;
+    }
+
+    nav.toc li {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    nav.toc li:not(:last-child)::after {
+      content: "｜";
+      color: var(--line-strong);
+      margin-left: 0.2rem;
+    }
+
+    nav.toc a {
+      text-decoration: none;
+      padding: 0.15rem 0.25rem;
+    }
+
+    nav.toc a:hover {
+      text-decoration: underline;
+    }
+
+    main section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.3rem;
+      line-height: 1.4;
+      padding-left: 0.65rem;
+      border-left: 3px solid var(--link);
+    }
+
+    h3 {
+      margin: 1.65rem 0 0.75rem;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      color: var(--text);
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-note {
+      margin: 0 0 1rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .news-list li {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 0.25rem 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dotted var(--line);
+    }
+
+    .news-list li:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .more-links {
+      margin: 1rem 0 0;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    .link-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .link-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .link-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-note {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .staff-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .staff-item {
+      padding: 0.85rem 0;
+      border-bottom: 1px dotted var(--line);
+    }
+
+    .staff-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .staff-head {
+      margin: 0 0 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.5rem;
+    }
+
+    .staff-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .staff-title {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .staff-contact {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .staff-duties {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    footer.site-footer {
+      padding-top: 2rem;
+      font-size: 0.9375rem;
+    }
+
+    .info-list {
+      margin: 0 0 1.25rem;
+      padding: 0;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 0.25rem 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-row dt {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .info-row dd {
+      margin: 0;
+    }
+
+    .disclaimer {
+      margin: 1.25rem 0 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .back-top {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+
+      .news-list li,
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+
+      nav.toc {
+        padding: 0.65rem 0.75rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      nav.toc,
+      .back-top {
+        display: none;
+      }
+
+      a {
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <div class="container">
+    <header class="site-header">
+      <p class="site-en">Office of the Secretary, National Taichung University of Science and Technology</p>
+      <h1>國立臺中科技大學 秘書室（精簡文字版）</h1>
+      <p class="site-intro">本頁為國立臺中科技大學秘書室單頁純文字快速導覽，彙整最新公告、重要會議紀錄、各組業務職掌與聯絡方式，以及常用校務連結。</p>
+      <p class="official-links">
+        官方網站：<a href="https://secretary.nutc.edu.tw/" target="_blank" rel="noopener noreferrer">秘書室官網</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.nutc.edu.tw/" target="_blank" rel="noopener noreferrer">國立臺中科技大學首頁</a>
+      </p>
+
+      <nav class="toc" aria-label="頁面章節導覽">
+        <ul>
+          <li><a href="#news">最新公告</a></li>
+          <li><a href="#meetings">會議紀錄</a></li>
+          <li><a href="#staff">業務職掌與聯絡</a></li>
+          <li><a href="#services">常用服務與專區</a></li>
+          <li><a href="#disclosure">校務公開</a></li>
+          <li><a href="#info">基本資訊</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="news" aria-labelledby="heading-news">
+        <h2 id="heading-news">最新重點公告</h2>
+        <ul class="news-list">
+          <li>
+            <time class="news-date" datetime="2026-10-15">2026-10-15</time>
+            <a href="https://secretary.nutc.edu.tw/p/406-1014-87467,r70.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">秘書室召開會議資訊(115.10.15更新)</a>
+          </li>
+          <li>
+            <time class="news-date" datetime="2025-05-16">2025-05-16</time>
+            <a href="https://secretary.nutc.edu.tw/p/406-1014-124036,r70.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">國立臺中科技大學114年度傑出校友遴選要點公告周知</a>
+          </li>
+          <li>
+            <time class="news-date" datetime="2024-12-23">2024-12-23</time>
+            <a href="https://secretary.nutc.edu.tw/p/406-1014-110807,r70.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">113年度公職人員迴避情形</a>
+          </li>
+          <li>
+            <time class="news-date" datetime="2023-09-27">2023-09-27</time>
+            <a href="https://secretary.nutc.edu.tw/p/406-1014-108169,r70.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">113年第16任總統副總統及第11屆立法委員選舉反賄選宣導</a>
+          </li>
+          <li>
+            <time class="news-date" datetime="2023-03-28">2023-03-28</time>
+            <a href="https://secretary.nutc.edu.tw/p/406-1014-102805,r70.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">五分鐘，懂利衝--申請補助真輕鬆</a>
+          </li>
+        </ul>
+        <p class="more-links">
+          完整列表：<a href="https://secretary.nutc.edu.tw/p/412-1014-634.php" target="_blank" rel="noopener noreferrer">查看完整訊息公告</a><span class="sep" aria-hidden="true">｜</span><a href="https://secretary.nutc.edu.tw/p/403-1014-70-1.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">更多公告</a>
+        </p>
+      </section>
+
+      <section id="meetings" aria-labelledby="heading-meetings">
+        <h2 id="heading-meetings">會議紀錄</h2>
+        <ul class="link-list">
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-180.php" target="_blank" rel="noopener noreferrer">校務會議紀錄</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-607.php" target="_blank" rel="noopener noreferrer">校務會議程序委員會議紀錄</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-181.php" target="_blank" rel="noopener noreferrer">行政會議紀錄</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-100.php" target="_blank" rel="noopener noreferrer">校務基金管理委員會會議紀錄</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-1030.php" target="_blank" rel="noopener noreferrer">校務基金管理委員會程序小組會議紀錄</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-103.php" target="_blank" rel="noopener noreferrer">校務發展委員會</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-1349.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">校務基金管理委員會投資管理小組</a></li>
+        </ul>
+      </section>
+
+      <section id="staff" aria-labelledby="heading-staff">
+        <h2 id="heading-staff">業務職掌與聯絡資訊</h2>
+        <p class="section-note">
+          資料來源：<a href="https://secretary.nutc.edu.tw/p/412-1014-636.php" target="_blank" rel="noopener noreferrer">官網業務職掌表</a>（115.1.29 更新）。下列聯絡方式僅為公務用途，謝絕電話及電子郵件行銷。
+        </p>
+
+        <h3>室本部／校長室幕僚</h3>
+        <ul class="staff-list">
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">趙正敏</span>
+              <span class="staff-title">主任秘書</span>
+              <span class="staff-contact">分機 5008<span class="sep" aria-hidden="true">｜</span><a href="mailto:secretary@nutc.edu.tw">secretary@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">綜理秘書室業務、跨單位協調、授權用印與乙章核章、預算分配控管、校慶與畢典等重大慶典追蹤、重大災害緊急處理、發言人、國會聯絡、性平會執行秘書、教師轉入產業計畫窗口。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">專門委員</span>
+              <span class="staff-contact">分機 5006<span class="sep" aria-hidden="true">｜</span><a href="mailto:president-office@nutc.edu.tw">president-office@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">校長行程與機要業務、行政協調、貴賓接待、校長室經費與公關禮品控管、支票用印協助、校長室網頁維護。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">劉逸萱</span>
+              <span class="staff-title">辦事員</span>
+              <span class="staff-contact">分機 5555<span class="sep" aria-hidden="true">｜</span><a href="mailto:ttnetss2000@nutc.edu.tw">ttnetss2000@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">校長室公文收發、婚喪喜慶致意、工讀生管理核銷、個資與智財窗口、禮賓接待、校外陳情與信件追蹤、大學校院協會聯絡窗口。</p>
+          </li>
+        </ul>
+
+        <h3>綜合業務組</h3>
+        <ul class="staff-list">
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">林惠娟</span>
+              <span class="staff-title">組長</span>
+              <span class="staff-contact">分機 5006<span class="sep" aria-hidden="true">｜</span><a href="mailto:secretary10@nutc.edu.tw">secretary10@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">綜理綜合業務組、公文函稿與簽呈核稿、兼辦政風、校長丙章核章。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">詹惠萍</span>
+              <span class="staff-title">秘書</span>
+              <span class="staff-contact">分機 5002<span class="sep" aria-hidden="true">｜</span><a href="mailto:secretary02@nutc.edu.tw">secretary02@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">校務會議與程序委員會召開及列管、秘書室經費控管、協助核稿、兼蕭副校長秘書業務。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">李建翰</span>
+              <span class="staff-title">組員</span>
+              <span class="staff-contact">分機 5068<span class="sep" aria-hidden="true">｜</span><a href="mailto:pippo@nutc.edu.tw">pippo@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">校務發展委員會與管考彙整、校務資訊公開綜整、個資／財產／智財窗口、學會及市政建設座談會業務。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">林揚傑</span>
+              <span class="staff-title">組員</span>
+              <span class="staff-contact">分機 5004<span class="sep" aria-hidden="true">｜</span><a href="mailto:yclin108@nutc.edu.tw">yclin108@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">校務基金管理委員會相關會議、財務規劃與績效報告書彙整、全校業務費分配、開源節流計畫、內部控制業務、兼陳副校長秘書業務。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">羅勻廷</span>
+              <span class="staff-title">約用組員</span>
+              <span class="staff-contact">分機 5013<span class="sep" aria-hidden="true">｜</span><a href="mailto:kiki@nutc.edu.tw">kiki@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">秘書室公文登記桌、校長信箱與陳情管考、行政會議召開及列管、工讀生管理核銷、兼鄭副校長秘書業務。</p>
+          </li>
+        </ul>
+
+        <h3>公共關係與校友服務組</h3>
+        <ul class="staff-list">
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">許銘家</span>
+              <span class="staff-title">組長</span>
+              <span class="staff-contact">分機 5015<span class="sep" aria-hidden="true">｜</span><a href="mailto:secretary20@nutc.edu.tw">secretary20@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">綜理公關與校友服務、新聞稿核閱發布與媒體聯繫、校友會維繫、大型慶典統籌協助。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">王荃三</span>
+              <span class="staff-title">助教</span>
+              <span class="staff-contact">分機 5017<span class="sep" aria-hidden="true">｜</span><a href="mailto:aopal@nutc.edu.tw">aopal@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">數位內容建置、首頁新聞與新聞稿撰擬發布、新聞聯絡網與全球資訊網訊息掌控。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">簡依柔</span>
+              <span class="staff-title">約用組員</span>
+              <span class="staff-contact">分機 5016<span class="sep" aria-hidden="true">｜</span><a href="mailto:sara2025@nutc.edu.tw">sara2025@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">傑出校友遴選、校友服務與捐贈、畢業生離校查核、原校史室空間管理（7211）、首頁新聞／多媒體看板／社群媒體、特約商店、年度大事紀彙編。</p>
+          </li>
+          <li class="staff-item">
+            <p class="staff-head">
+              <span class="staff-name">劉安國</span>
+              <span class="staff-title">校安人員</span>
+              <span class="staff-contact">分機 5010<span class="sep" aria-hidden="true">｜</span><a href="mailto:angowo918@nutc.edu.tw">angowo918@nutc.edu.tw</a></span>
+            </p>
+            <p class="staff-duties">活動攝影與校簡介影片後製、數位社群營運、看板／跑馬燈／電視推播、校內各單位網頁檢核。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="services" aria-labelledby="heading-services">
+        <h2 id="heading-services">常用服務、法規與專區</h2>
+        <ul class="link-list">
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-646.php" target="_blank" rel="noopener noreferrer">章則辦法（完整列表）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-639.php" target="_blank" rel="noopener noreferrer">表單下載（完整列表）</a></li>
+          <li>
+            <a href="http://alumni.nutc.edu.tw/index.php" target="_blank" rel="noopener noreferrer">校友服務</a>
+            <span class="sub-note">（另見：<a href="https://nutc.org.tw/" target="_blank" rel="noopener noreferrer">校友會</a>）</span>
+          </li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-640.php" target="_blank" rel="noopener noreferrer">計畫與考核</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-641.php" target="_blank" rel="noopener noreferrer">本校大事紀</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-2963.php" target="_blank" rel="noopener noreferrer">內部控制專區</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-14321.php" target="_blank" rel="noopener noreferrer">特約商店</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-2170.php" target="_blank" rel="noopener noreferrer">中科大影音專區</a></li>
+        </ul>
+
+        <h3>常用表單精選</h3>
+        <ul class="link-list">
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/158/985686612.pdf" target="_blank" rel="noopener noreferrer">退文流程規範（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/158/924423381.pdf" target="_blank" rel="noopener noreferrer">申請公文改分陳核單（PDF）</a></li>
+          <li>
+            <a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/158/153584453.pdf" target="_blank" rel="noopener noreferrer">新聞稿發布單（PDF）</a>
+            <span class="sub-note">（<a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/158/140081826.odt" target="_blank" rel="noopener noreferrer">ODF 檔</a>）</span>
+          </li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/158/773045942.pdf" target="_blank" rel="noopener noreferrer">媒體採訪通報單（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/158/129108667.pdf" target="_blank" rel="noopener noreferrer">電子看板刊播申請單（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/268399092.pdf" target="_blank" rel="noopener noreferrer">傑出校友候選人推薦表（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/858/844899157.pdf" target="_blank" rel="noopener noreferrer">校務基金捐款流程圖（PDF）</a></li>
+        </ul>
+
+        <h3>核心章則精選</h3>
+        <ul class="link-list">
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/195/849010782.pdf" target="_blank" rel="noopener noreferrer">校務會議設置要點（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/195/371355918.pdf" target="_blank" rel="noopener noreferrer">行政會議議事要點（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/195/170326644.pdf" target="_blank" rel="noopener noreferrer">校務發展委員會設置辦法（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/195/104511121.pdf" target="_blank" rel="noopener noreferrer">校務基金管理委員會設置要點（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/195/01-11.pdf" target="_blank" rel="noopener noreferrer">校務資訊公開要點（PDF）</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/var/file/14/1014/img/195/105139407.pdf" target="_blank" rel="noopener noreferrer">校長信箱標準作業流程（PDF）</a></li>
+        </ul>
+
+        <h3>政風宣導及公職人員利益衝突迴避專區</h3>
+        <ul class="link-list">
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-506.php" target="_blank" rel="noopener noreferrer">來文公告</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-764.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">教育訓練</a></li>
+          <li><a href="https://depart.moe.edu.tw/ED4300/Content_List.aspx?n=98A586DB83C56588" target="_blank" rel="noopener noreferrer">教育部廉政宣導</a></li>
+          <li><a href="https://depart.moe.edu.tw/ED4300/Content_List.aspx?n=2B1BB6F245BE8FD6" target="_blank" rel="noopener noreferrer">利益衝突迴避專區</a></li>
+          <li><a href="https://depart.moe.edu.tw/ED4300/Content_List.aspx?n=B1994CB005CB173C" target="_blank" rel="noopener noreferrer">公務員廉政倫理規範專區</a></li>
+        </ul>
+      </section>
+
+      <section id="disclosure" aria-labelledby="heading-disclosure">
+        <h2 id="heading-disclosure">校務資訊公開</h2>
+        <ul class="link-list">
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-6459.php" target="_blank" rel="noopener noreferrer">學校特色說明</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-6460.php" target="_blank" rel="noopener noreferrer">學校未來發展願景</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-6461.php" target="_blank" rel="noopener noreferrer">學校 SWOT 分析</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-1146.php" target="_blank" rel="noopener noreferrer">財務規劃報告書</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/403-1014-1147.php" target="_blank" rel="noopener noreferrer">校務基金績效報告書</a></li>
+          <li><a href="https://secretary.nutc.edu.tw/p/412-1014-14751.php" target="_blank" rel="noopener noreferrer">開源節流報告書</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer id="info" class="site-footer" aria-labelledby="heading-info">
+      <h2 id="heading-info">基本資訊</h2>
+      <dl class="info-list">
+        <div class="info-row">
+          <dt>三民校區地址</dt>
+          <dd>404336 台中市北區三民路三段129號</dd>
+        </div>
+        <div class="info-row">
+          <dt>官方網站</dt>
+          <dd>
+            <a href="https://secretary.nutc.edu.tw/" target="_blank" rel="noopener noreferrer">秘書室官網原址</a><span class="sep" aria-hidden="true">｜</span><a href="https://secretary.nutc.edu.tw/p/17-1014.php" target="_blank" rel="noopener noreferrer">網站導覽</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.nutc.edu.tw/" target="_blank" rel="noopener noreferrer">國立臺中科技大學首頁</a>
+          </dd>
+        </div>
+        <div class="info-row">
+          <dt>相關政策</dt>
+          <dd><a href="https://rpage.nutc.edu.tw/p/412-1000-1506.php" target="_blank" rel="noopener noreferrer">資訊安全及隱私權政策</a></dd>
+        </div>
+      </dl>
+
+      <p class="disclaimer">本頁為依國立臺中科技大學秘書室官網公開資訊整理之精簡純文字導覽頁，最新公告與正式文件請以原官網為準。</p>
+      <p class="back-top"><a href="#top">回到頁首</a></p>
+    </footer>
+  </div>
+</body>
+</html>
